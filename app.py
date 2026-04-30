@@ -1,14 +1,17 @@
 from flask import Flask,request,render_template,redirect,url_for,session
 from werkzeug.security import check_password_hash
+from dotenv import load_dotenv
+load_dotenv()
+import os
 import mysql.connector
 app=Flask(__name__)
-app.secret_key="a3f9c8e7b2d17128dhdbdhdkdjnxsmekrcl/353."
+app.secret_key=os.getenv("db_secret_key")
 def connetion():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="slr")
+        host=os.getenv("db_host"),
+        user=os.getenv("db_user"),
+        password=os.getenv("db_password"),
+        database=os.getenv("db_name"))
 @app.route('/')
 def index():
     if 'nom' not in session:
