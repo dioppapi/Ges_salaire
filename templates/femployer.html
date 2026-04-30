@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<fieldset>
+    <legend>gestion des salaire</legend>
+    <form action="{{url_for('ajouter')}}" method="post">
+        <table border="1" align="center" width="70%">
+            <tr>
+                <td>Nom</td>
+                <td> <input type="text" name="nom" value="" required> </td>
+            </tr>
+            <tr>
+                <td>prénom</td>
+                <td> <input type="text" name="prenom" value="" required> </td>
+            </tr>
+            <tr>
+                <td>Grade</td>
+                <td> <select name="grade" required>
+                    <option value="" >Veuillez choisir </option>
+                    <option value="cadre" >cadre</option>
+                    <option value="agent">agent</option>
+                    <option value="ouvrier">ouvrier</option>
+                </select> </td>
+            </tr>
+            <tr>
+                <td>CNSS</td>
+                <td> <input type="text" name="cnss" value="0.03" readonly="True" hidden ></td>
+            </tr>
+            <tr>
+                <td>CNAM</td>
+                <td> <input type="text" name="cnam" value="0.05" readonly="True" hidden></td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="submit">Ajouter</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    
+</fieldset>

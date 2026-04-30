@@ -1,0 +1,540 @@
+/* ========================================
+   TABLE DES MATIÈRES
+   1. Reset & Variables
+   2. Layout & Container
+   3. Formulaires
+   4. Tableaux
+   5. Boutons & Liens
+   6. Cartes & Fieldset
+   7. Messages d'erreur
+   8. Responsive Design
+   ======================================== */
+
+/* ========== 1. RESET & VARIABLES ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Couleurs principales */
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #3b82f6;
+  --secondary: #475569;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --info: #06b6d4;
+  
+  /* Couleurs neutres */
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
+  
+  /* Ombres */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  
+  /* Bordures */
+  --radius-sm: 0.375rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  color: var(--gray-800);
+}
+
+/* Container principal */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== 2. CARTES & FIELDSET ========== */
+fieldset {
+  border: none;
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+legend {
+  font-size: 1.5rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  display: inline-block;
+  letter-spacing: -0.025em;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ========== 3. FORMULAIRES ========== */
+form {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+form table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+form table tr {
+  border-bottom: 1px solid var(--gray-200);
+}
+
+form table tr:last-child {
+  border-bottom: none;
+}
+
+form table td {
+  padding: 1rem 0.75rem;
+  vertical-align: top;
+}
+
+form table td:first-child {
+  font-weight: 600;
+  color: var(--gray-700);
+  width: 30%;
+  background-color: var(--gray-50);
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+form table td:last-child {
+  width: 70%;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  background: white;
+  font-family: inherit;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+input:hover, select:hover {
+  border-color: var(--gray-300);
+}
+
+input[readonly] {
+  background-color: var(--gray-100);
+  cursor: not-allowed;
+}
+
+/* Boutons de formulaire */
+button[type="submit"], input[type="submit"] {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: auto;
+  min-width: 150px;
+  box-shadow: var(--shadow-sm);
+}
+
+button[type="submit"]:hover, input[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary-dark));
+}
+
+button[type="submit"]:active, input[type="submit"]:active {
+  transform: translateY(0);
+}
+
+/* ========== 4. TABLEAUX ========== */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+table:not(form table) {
+  margin-bottom: 1.5rem;
+}
+
+th {
+  background: linear-gradient(135deg, var(--gray-800), var(--gray-700));
+  color: white;
+  padding: 1rem;
+  font-weight: 600;
+  text-align: center;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+td {
+  padding: 0.875rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid var(--gray-200);
+  color: var(--gray-700);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background-color: var(--gray-50);
+  transition: background-color 0.2s ease;
+}
+
+/* Style pour les tableaux dans les formulaires */
+form table {
+  box-shadow: var(--shadow);
+}
+
+form table td {
+  text-align: left;
+}
+
+form table td:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+/* ========== 5. BOUTONS & LIENS ========== */
+a {
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+/* Liens standards */
+h3 a, .lien-nav {
+  color: var(--primary);
+  font-weight: 500;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+}
+
+h3 a:hover, .lien-nav:hover {
+  background-color: var(--gray-100);
+  color: var(--primary-dark);
+}
+
+/* Boutons dans le tableau */
+td a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin: 0 0.25rem;
+}
+
+td a:first-of-type {
+  background-color: var(--warning);
+  color: white;
+}
+
+td a:first-of-type:hover {
+  background-color: #d97706;
+  transform: translateY(-1px);
+}
+
+td a:last-of-type {
+  background-color: var(--danger);
+  color: white;
+}
+
+td a:last-of-type:hover {
+  background-color: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* Bouton retour */
+a[href*="index"], .btn-retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--gray-600);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  font-weight: 500;
+  margin-top: 1rem;
+}
+
+a[href*="index"]:hover, .btn-retour:hover {
+  background-color: var(--gray-700);
+  transform: translateY(-2px);
+}
+
+/* Bouton déconnexion */
+button a {
+  color: white;
+  display: block;
+}
+
+button {
+  background: linear-gradient(135deg, var(--danger), #dc2626);
+  border: none;
+  padding: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+button a {
+  padding: 0.75rem 1.5rem;
+}
+
+/* ========== 6. PAGE D'ACCUEIL (INDEX) ========== */
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, white, var(--gray-200));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+}
+
+h1, br + h3 {
+  text-align: center;
+}
+
+h3 {
+  text-align: center;
+  margin: 1rem 0;
+}
+
+/* Organisation des liens sur la page d'accueil */
+.container-index {
+  max-width: 500px;
+  margin: 0 auto;
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-lg);
+}
+
+h3:first-of-type {
+  margin-top: 0;
+}
+
+/* ========== 7. PAGE DE LOGIN ========== */
+form:has(input[name="mdp"]) {
+  max-width: 400px;
+  background: white;
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+form:has(input[name="mdp"]) table {
+  box-shadow: none;
+}
+
+form:has(input[name="mdp"]) td {
+  display: block;
+  padding: 0.5rem 0;
+}
+
+form:has(input[name="mdp"]) td:first-child {
+  background: transparent;
+  padding: 0 0 0.25rem 0;
+  font-weight: 600;
+}
+
+form:has(input[name="mdp"]) td:last-child {
+  padding: 0 0 1rem 0;
+}
+
+form:has(input[name="mdp"]) button {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+}
+
+/* Message d'erreur */
+form + br + *, .erreur {
+  text-align: center;
+  color: var(--danger);
+  background-color: #fee2e2;
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  margin-top: 1rem;
+  font-weight: 500;
+  display: block;
+}
+
+/* ========== 8. RESPONSIVE DESIGN ========== */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 1rem;
+  }
+  
+  fieldset {
+    padding: 1rem;
+  }
+  
+  legend {
+    font-size: 1.25rem;
+    padding: 0.5rem 1rem;
+  }
+  
+  /* Tableau responsive */
+  table:not(form table) {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  
+  /* Formulaire responsive */
+  form table td {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+  }
+  
+  form table td:first-child {
+    width: 100%;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  }
+  
+  form table td:last-child {
+    width: 100%;
+    padding-bottom: 1rem;
+  }
+  
+  form table tr {
+    display: block;
+    margin-bottom: 1rem;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+  }
+  
+  /* Ajustement des boutons dans le tableau */
+  td a {
+    margin: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+  
+  h1 {
+    font-size: 1.75rem;
+  }
+  
+  button[type="submit"], input[type="submit"] {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  fieldset {
+    padding: 0.75rem;
+  }
+  
+  td a {
+    display: inline-block;
+    margin: 0.25rem;
+  }
+  
+  .container-index {
+    margin: 0 1rem;
+    padding: 1.5rem;
+  }
+}
+
+/* ========== 9. ANIMATIONS & AMÉLIORATIONS ========== */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+tr {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Scrollbar personnalisée */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-100);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-400);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-500);
+}
+
+/* Focus visible pour accessibilité */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

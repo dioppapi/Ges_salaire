@@ -1,0 +1,33 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<fieldset>
+    <table border="1" align="center" width="70%">
+        <tr>
+            <th>id</th>
+            <th>nom</th>
+            <th>prenom</th>
+            <th>grade</th>
+            <th>cnss</th>
+            <th>cnam</th>
+            <th>salaire</th>
+            <th>net</th>
+            <th>Modifier</th>
+            <th>Supprimer</th>
+            
+        </tr>
+        {% for x in li %}
+        <tr>
+            <td>{{ x.id }}</td>
+            <td>{{ x.nom }}</td>
+            <td>{{ x.prenom }}</td>
+            <td>{{ x.grade }}</td>
+            <td>{{ x.cnss }}</td>
+            <td>{{ x.cnam }}</td>
+            <td>{{ x.salaire }}</td>
+            <td>{{ x.net }}</td>
+            <td><a href="{{url_for('modifier' , employe_id=x.id)}}">modifier</a></td>
+            <td><a href="{{url_for('supprimer' , employe_id=x.id)}}" onclick="return confirm('Supprimer cet employe ?')">Supprimer</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{url_for('index')}}">Retour</a>
+</fieldset>

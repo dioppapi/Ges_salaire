@@ -1,0 +1,8 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<h1>Bonjour {{ session['nom'] }}</h1>
+<br><br>
+<h3><a href="{{url_for('ajouter')}}">Ajouter un employé</a>  </h3>
+<br>
+<h3><a href="{{url_for('liste')}}">Liste des employées</a>  </h3>
+<br>
+<h3><button><a href="{{url_for('logout')}}">Se Déconnecter</a></h3></button>
